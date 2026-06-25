@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>pH Lab Quest: Strong, Weak & Diluted!</title>
+    <!-- Tailwind CSS for sleek laboratory styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for chemistry & science icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- MathJax for rendering gorgeous chemical and mathematical LaTeX equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at center, #0f172a, #020617);
+        }
+        .fira-font {
+            font-family: 'Fira Code', monospace;
+        }
+        /* Custom scrollbars for a neat look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header Section -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600/20 text-indigo-400 p-2.5 rounded-lg border border-indigo-500/30 animate-pulse">
+                    <i class="fa-solid fa-flask-vial text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                        pH Lab Quest
+                    </h1>
+                    <p class="text-xs text-slate-400">Form 4 Chemistry Revision & Prep</p>
+                </div>
+            </div>
+            
+            <!-- Game HUD / Progress tracker -->
+            <div id="game-hud" class="hidden flex items-center gap-6">
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700">
+                    <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Score:</span>
+                    <span id="hud-score" class="text-emerald-400 font-bold fira-font">0</span>
+                </div>
+                <div class="flex items-center gap-2 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700">
+                    <span class="text-xs text-slate-400 uppercase tracking-wider font-semibold">Progress:</span>
+                    <div class="w-24 bg-slate-700 h-2 rounded-full overflow-hidden">
+                        <div id="hud-progress-bar" class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Dynamic Container -->
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 sm:p-6 flex flex-col justify-center">
+        
+        <!-- WELCOME SCREEN -->
+        <div id="screen-welcome" class="space-y-8 animate-fadeIn">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-indigo-500/10 text-indigo-300 px-3 py-1.5 rounded-full border border-indigo-500/20 text-xs font-semibold">
+                        <i class="fa-solid fa-graduation-cap"></i> Senior Chemistry Teacher Active
+                    </div>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-slate-50 leading-tight">
+                        Before We Dilute,<br/>
+                        <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Master the Ions!</span>
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed text-base sm:text-lg">
+                        Hello, Form 4! In our next lab session, we are going to explore how the pH value of an acid changes when we dilute it. But first, let's make sure you're an expert on **Strong vs. Weak Acids** and the **pH scale**.
+                    </p>
+                    <div class="p-4 rounded-xl bg-slate-800/40 border border-slate-700/60 space-y-3">
+                        <h3 class="text-sm font-semibold uppercase tracking-wider text-indigo-400"><i class="fa-solid fa-list-check mr-2"></i>What you will master:</h3>
+                        <ul class="space-y-2 text-sm text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span class="text-indigo-400 mt-0.5">✔</span> <span>Differentiate between complete and partial ionization ($100\%$ vs. $<1\%$).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-indigo-400 mt-0.5">✔</span> <span>Identify strong acids (e.g., $HCl$) and weak acids (e.g., $CH_3COOH$).</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-indigo-400 mt-0.5">✔</span> <span>Connect hydrogen ion ($H^+$) concentration directly to pH values.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-indigo-400 mt-0.5">✔</span> <span>Intuitively predict pH behavior during dilution.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <button onclick="startGame()" class="group relative inline-flex items-center justify-center p-0.5 mb-2 mr-2 overflow-hidden text-sm font-semibold text-slate-900 rounded-xl group bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 group-hover:from-indigo-500 group-hover:to-pink-500 hover:text-white dark:text-white focus:ring-4 focus:outline-none focus:ring-indigo-800 transition-all duration-300 transform hover:scale-[1.02]">
+                        <span class="relative px-8 py-3.5 transition-all ease-in duration-75 bg-slate-950 rounded-lg group-hover:bg-opacity-0 text-base flex items-center gap-3">
+                            Enter the Virtual Lab <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-1"></i>
+                        </span>
+                    </button>
+                </div>
+                
+                <div class="lg:col-span-5 flex justify-center">
+                    <!-- Decorative Beaker and Molecular Animation SVG -->
+                    <div class="relative w-72 h-72 sm:w-80 sm:h-80 bg-slate-900/60 rounded-full border border-slate-800 flex items-center justify-center p-4">
+                        <div class="absolute inset-0 bg-indigo-500/5 rounded-full blur-2xl"></div>
+                        <svg viewBox="0 0 200 200" class="w-48 h-48 drop-shadow-[0_0_15px_rgba(99,102,241,0.2)]">
+                            <!-- Beaker -->
+                            <path d="M60 40 L60 50 Q60 55 58 58 L58 150 Q58 170 80 170 L120 170 Q142 170 142 150 L142 58 Q140 55 140 50 L140 40 Z" fill="none" stroke="#64748b" stroke-width="4"/>
+                            <path d="M50 40 L150 40" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+                            <!-- Liquid level -->
+                            <path d="M58.5 110 L141.5 110 L141.5 150 Q141.5 168 120 168 L80 168 Q58.5 168 58.5 150 Z" fill="rgba(99,102,241,0.2)"/>
+                            <!-- Swirling Bubbles/Ions -->
+                            <circle cx="80" cy="140" r="6" fill="#818cf8" class="animate-bounce" style="animation-duration: 2s;"></circle>
+                            <circle cx="120" cy="130" r="5" fill="#f43f5e" class="animate-bounce" style="animation-duration: 1.5s;"></circle>
+                            <circle cx="95" cy="120" r="4" fill="#a855f7" class="animate-bounce" style="animation-duration: 1.8s;"></circle>
+                            <circle cx="110" cy="145" r="7" fill="#ec4899" class="animate-bounce" style="animation-duration: 2.2s;"></circle>
+                            <!-- Lab elements decoration -->
+                            <text x="100" y="90" fill="#a5b4fc" font-size="10" font-family="monospace" text-anchor="middle" font-weight="bold">H⁺ Ions</text>
+                            <path d="M75 90 L90 90 M110 90 L125 90" stroke="#a5b4fc" stroke-width="1"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- STAGE 1: THE IONIZATION CHAMBER -->
+        <div id="screen-stage1" class="hidden space-y-6 animate-fadeIn">
+            <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-indigo-400 tracking-wider uppercase">Stage 1 of 3</span>
+                        <h3 class="text-2xl font-bold text-slate-100">The Ionization Chamber</h3>
+                    </div>
+                    <div class="flex items-center gap-2 bg-indigo-500/10 text-indigo-300 px-3 py-1 rounded-full border border-indigo-500/20 text-xs">
+                        <i class="fa-solid fa-puzzle-piece"></i> Complete/Partial Ionization sorting
+                    </div>
+                </div>
+                <p class="text-sm text-slate-300">
+                    Strong acids **completely ionize** ($\approx 100\%$) in aqueous solutions to release $H^+$ ions, whereas weak acids only **partially ionize** ($<1\%$).
+                    Drag or click the chemical formulas into their correct acidic categories to calibrate our virtual laboratory!
+                </p>
+            </div>
+
+            <!-- Sorting Workplace -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <!-- Formulas to Sort -->
+                <div class="md:col-span-4 bg-slate-900/40 p-5 rounded-2xl border border-slate-800/80 space-y-4">
+                    <h4 class="text-sm font-semibold uppercase tracking-wider text-slate-400 text-center border-b border-slate-800 pb-2">
+                        Acidic Formulas
+                    </h4>
+                    <div id="formulas-container" class="flex flex-row md:flex-col flex-wrap gap-3 justify-center items-stretch">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Targets: Strong vs Weak Flasks -->
+                <div class="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Strong Acid Target Container -->
+                    <div id="target-strong" class="bg-slate-900/60 p-6 rounded-2xl border-2 border-dashed border-red-500/30 hover:border-red-500/60 transition-colors duration-300 flex flex-col items-center justify-between min-h-[300px] text-center" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'strong')">
+                        <div class="space-y-2">
+                            <span class="inline-block p-3 rounded-full bg-red-500/10 text-red-400 border border-red-500/20">
+                                <i class="fa-solid fa-bolt text-2xl"></i>
+                            </span>
+                            <h5 class="text-lg font-bold text-red-400">Strong Acids</h5>
+                            <p class="text-xs text-slate-400 px-4">Completely dissociate into $H^+$ ions in water. High electrical conductivity.</p>
+                        </div>
+                        
+                        <!-- Sorted items drop area -->
+                        <div class="w-full my-4 p-3 bg-slate-950/40 rounded-xl border border-slate-800/80 min-h-[80px] flex flex-wrap gap-2 justify-center items-center" id="strong-slots">
+                            <!-- Drag items arrive here -->
+                        </div>
+                        
+                        <div class="text-xs text-red-500/80 font-medium fira-font italic">
+                            $HA \rightarrow H^+ + A^-$ (100% split)
+                        </div>
+                    </div>
+
+                    <!-- Weak Acid Target Container -->
+                    <div id="target-weak" class="bg-slate-900/60 p-6 rounded-2xl border-2 border-dashed border-cyan-500/30 hover:border-cyan-500/60 transition-colors duration-300 flex flex-col items-center justify-between min-h-[300px] text-center" ondragover="allowDrop(event)" ondrop="handleDrop(event, 'weak')">
+                        <div class="space-y-2">
+                            <span class="inline-block p-3 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                <i class="fa-solid fa-leaf text-2xl"></i>
+                            </span>
+                            <h5 class="text-lg font-bold text-cyan-400">Weak Acids</h5>
+                            <p class="text-xs text-slate-400 px-4">Partially dissociate in water. Exists mainly as molecules. Poor conductivity.</p>
+                        </div>
+
+                        <!-- Sorted items drop area -->
+                        <div class="w-full my-4 p-3 bg-slate-950/40 rounded-xl border border-slate-800/80 min-h-[80px] flex flex-wrap gap-2 justify-center items-center" id="weak-slots">
+                            <!-- Drag items arrive here -->
+                        </div>
+
+                        <div class="text-xs text-cyan-400/80 font-medium fira-font italic">
+                            $HA \rightleftharpoons H^+ + A^-$ (<1% split)
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 1 Verification Feedback -->
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                <div id="stage1-feedback" class="text-sm font-semibold text-slate-300 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-info text-indigo-400"></i> Place all formulas in their correct category to advance.
+                </div>
+                <button id="btn-verify-stage1" onclick="verifyStage1()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-500 disabled:bg-slate-800 disabled:text-slate-500 text-white font-bold px-6 py-2.5 rounded-xl border border-indigo-500/30 transition-all duration-300 shadow-md">
+                    Verify Classifications
+                </button>
+            </div>
+        </div>
+
+        <!-- STAGE 2: THE pH PROBE CHALLENGE -->
+        <div id="screen-stage2" class="hidden space-y-6 animate-fadeIn">
+            <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-purple-400 tracking-wider uppercase">Stage 2 of 3</span>
+                        <h3 class="text-2xl font-bold text-slate-100">The pH Probe Challenge</h3>
+                    </div>
+                    <div class="flex items-center gap-2 bg-purple-500/10 text-purple-300 px-3 py-1 rounded-full border border-purple-500/20 text-xs">
+                        <i class="fa-solid fa-calculator"></i> $[H^+]$ vs. pH Relationship
+                    </div>
+                </div>
+                <p class="text-sm text-slate-300">
+                    The pH scale is logarithmic: $pH = -\log_{10}[H^+]$. This means each step on the pH scale represents a **10-fold change** in $[H^+]$. 
+                    Examine the virtual microscopic beakers containing different hydrogen ion concentrations and correctly connect them to their respective pH values!
+                </p>
+            </div>
+
+            <!-- Matching Layout Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+                <!-- Left Column: $[H^+]$ Molarity & Microscopic View -->
+                <div class="md:col-span-8 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 h-full" id="molarity-cards-container">
+                        <!-- Dynamic Cards with Beakers containing glowing particles generated by JS -->
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive pH Sliders and Values -->
+                <div class="md:col-span-4 bg-slate-900/60 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-semibold uppercase tracking-wider text-purple-400 text-center border-b border-slate-800 pb-2">
+                            pH Scale Target Pins
+                        </h4>
+                        <div class="space-y-4 py-2">
+                            <p class="text-xs text-slate-400">Match the correct pH to the letters on the left (A, B, C):</p>
+                            
+                            <!-- Dropdown-based matching for robust and smooth responsive controls -->
+                            <div class="space-y-4">
+                                <div class="flex items-center justify-between gap-3 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="flex items-center gap-2 font-bold text-indigo-400">
+                                        <span class="bg-indigo-500/20 text-indigo-300 w-6 h-6 rounded-full flex items-center justify-center text-xs">A</span> Beaker A
+                                    </span>
+                                    <select id="match-a" class="bg-slate-900 border border-slate-700 text-slate-100 rounded-lg p-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none">
+                                        <option value="">Select pH...</option>
+                                        <option value="1">pH 1.0 (Highly Acidic)</option>
+                                        <option value="3">pH 3.0 (Moderately Acidic)</option>
+                                        <option value="7">pH 7.0 (Neutral)</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="flex items-center gap-2 font-bold text-purple-400">
+                                        <span class="bg-purple-500/20 text-purple-300 w-6 h-6 rounded-full flex items-center justify-center text-xs">B</span> Beaker B
+                                    </span>
+                                    <select id="match-b" class="bg-slate-900 border border-slate-700 text-slate-100 rounded-lg p-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none">
+                                        <option value="">Select pH...</option>
+                                        <option value="1">pH 1.0 (Highly Acidic)</option>
+                                        <option value="3">pH 3.0 (Moderately Acidic)</option>
+                                        <option value="7">pH 7.0 (Neutral)</option>
+                                    </select>
+                                </div>
+                                <div class="flex items-center justify-between gap-3 bg-slate-950/60 p-3 rounded-xl border border-slate-800">
+                                    <span class="flex items-center gap-2 font-bold text-pink-400">
+                                        <span class="bg-pink-500/20 text-pink-300 w-6 h-6 rounded-full flex items-center justify-center text-xs">C</span> Beaker C
+                                    </span>
+                                    <select id="match-c" class="bg-slate-900 border border-slate-700 text-slate-100 rounded-lg p-2 text-sm focus:ring-2 focus:ring-purple-500 outline-none">
+                                        <option value="">Select pH...</option>
+                                        <option value="1">pH 1.0 (Highly Acidic)</option>
+                                        <option value="3">pH 3.0 (Moderately Acidic)</option>
+                                        <option value="7">pH 7.0 (Neutral)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800">
+                        <button id="btn-verify-stage2" onclick="verifyStage2()" class="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold py-2.5 px-4 rounded-xl border border-purple-500/30 transition-all duration-300">
+                            Confirm pH Readings
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 2 Feedback panel -->
+            <div id="stage2-feedback" class="hidden p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-sm">
+                <!-- Filled dynamically with explanation -->
+            </div>
+        </div>
+
+        <!-- STAGE 3: THE DILUTION PREDICTOR (THE BRIDGE) -->
+        <div id="screen-stage3" class="hidden space-y-6 animate-fadeIn">
+            <div class="bg-slate-900/60 p-5 rounded-2xl border border-slate-800 space-y-4">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                    <div>
+                        <span class="text-xs font-bold text-pink-400 tracking-wider uppercase">Stage 3 of 3 (Next Lesson Preview)</span>
+                        <h3 class="text-2xl font-bold text-slate-100">The Dilution Predictor</h3>
+                    </div>
+                    <div class="flex items-center gap-2 bg-pink-500/10 text-pink-300 px-3 py-1 rounded-full border border-pink-500/20 text-xs">
+                        <i class="fa-solid fa-droplet"></i> Active Dilution Experiment
+                    </div>
+                </div>
+                <p class="text-sm text-slate-300">
+                    What happens when we add distilled water to an acid? Let's explore. Dilution increases the overall volume of the solution, which makes the concentration of $H^+$ ions **decrease**. Play with our virtual dilution engine and make predictions for our next class!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                <!-- Virtual Lab Bench for Dilution -->
+                <div class="lg:col-span-8 bg-slate-900/60 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                        <span class="text-sm font-semibold text-slate-300">Selected Solution: <span id="current-acid-display" class="text-indigo-400 font-bold">$0.1\text{ M } HCl$ (Strong Acid)</span></span>
+                        <div class="flex gap-2">
+                            <button onclick="selectDilutionAcid('HCl')" id="btn-select-hcl" class="bg-indigo-600/30 border border-indigo-500 text-indigo-300 text-xs font-bold px-3 py-1.5 rounded-lg transition-all">Strong Acid</button>
+                            <button onclick="selectDilutionAcid('CH3COOH')" id="btn-select-ch3cooh" class="bg-slate-800 border border-slate-700 text-slate-400 text-xs font-bold px-3 py-1.5 rounded-lg transition-all">Weak Acid</button>
+                        </div>
+                    </div>
+
+                    <!-- Beaker visualizer -->
+                    <div class="flex flex-col sm:flex-row items-center justify-around gap-8 my-4">
+                        <!-- The Beaker SVG -->
+                        <div class="relative w-52 h-64 bg-slate-950/40 rounded-xl flex items-center justify-center border border-slate-850">
+                            <!-- Fluid & Ions canvas elements/visuals -->
+                            <svg id="dilution-beaker" viewBox="0 0 160 200" class="w-40 h-52">
+                                <!-- Beaker lines -->
+                                <path d="M40 20 L40 30 Q40 35 38 38 L38 170 Q38 185 60 185 L100 185 Q122 185 122 170 L122 38 Q120 35 120 30 L120 20 Z" fill="none" stroke="#94a3b8" stroke-width="4"/>
+                                <path d="M30 20 L130 20" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+                                
+                                <!-- Beaker volume measurements ticks -->
+                                <line x1="110" y1="60" x2="120" y2="60" stroke="#64748b" stroke-width="2"/>
+                                <text x="105" y="63" fill="#64748b" font-size="8" text-anchor="end" font-family="sans-serif">100ml</text>
+                                <line x1="110" y1="100" x2="120" y2="100" stroke="#64748b" stroke-width="2"/>
+                                <text x="105" y="103" fill="#64748b" font-size="8" text-anchor="end" font-family="sans-serif">50ml</text>
+                                <line x1="110" y1="140" x2="120" y2="140" stroke="#64748b" stroke-width="2"/>
+                                <text x="105" y="143" fill="#64748b" font-size="8" text-anchor="end" font-family="sans-serif">10ml</text>
+
+                                <!-- Liquid element dynamically styled by JS -->
+                                <path id="dilution-fluid" d="M38.5 130 L121.5 130 L121.5 170 Q121.5 183 100 183 L60 183 Q38.5 183 38.5 170 Z" fill="rgba(244,63,94,0.35)" class="transition-all duration-500"/>
+                                
+                                <!-- $H^+$ Particle Group representing Concentration -->
+                                <g id="dilution-particles">
+                                    <!-- Populated dynamically via JS to show spread out particles -->
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Panel for controls & stats -->
+                        <div class="space-y-4 w-full sm:w-60">
+                            <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-3">
+                                <h5 class="text-xs font-bold uppercase tracking-wider text-slate-400">Live Lab Indicators</h5>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">Volume:</span>
+                                    <span id="label-volume" class="font-bold text-sky-400 fira-font">10 mL</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm">
+                                    <span class="text-slate-400">$H^+$ Conc. ($[H^+]$):</span>
+                                    <span id="label-h-conc" class="font-bold text-amber-400 fira-font">0.10 M</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm border-t border-slate-850 pt-2">
+                                    <span class="text-slate-400">Current pH:</span>
+                                    <span id="label-ph" class="font-bold text-red-400 fira-font text-lg">1.0</span>
+                                </div>
+                            </div>
+
+                            <button onclick="addWater()" class="w-full bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-bold py-3 px-4 rounded-xl border border-sky-400/30 shadow-lg flex items-center justify-center gap-2 transform active:scale-95 transition-all">
+                                <i class="fa-solid fa-droplet"></i> Add 10mL Distilled Water
+                            </button>
+                            <button onclick="resetDilution()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-2 px-4 rounded-xl text-xs transition-all">
+                                <i class="fa-solid fa-rotate-left"></i> Reset Lab Solution
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Dilution Predictions & Check -->
+                <div class="lg:col-span-4 bg-slate-900/60 p-5 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <h4 class="text-sm font-semibold uppercase tracking-wider text-pink-400 text-center border-b border-slate-800 pb-2">
+                            Hypothesis Checker
+                        </h4>
+                        <div class="space-y-3">
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Let's test your prediction! As we add more water to make the acid dilute:
+                            </p>
+                            <label class="block text-sm font-medium text-slate-300">What happens to the **$H^+$ concentration**?</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="btn-conc-dec" onclick="setPrediction('conc', 'decreases')" class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-400 transition-all text-center">
+                                    Decreases
+                                </button>
+                                <button id="btn-conc-inc" onclick="setPrediction('conc', 'increases')" class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-400 transition-all text-center">
+                                    Increases
+                                </button>
+                            </div>
+
+                            <label class="block text-sm font-medium text-slate-300 pt-2">What happens to the **pH value**?</label>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="btn-ph-inc" onclick="setPrediction('ph', 'increases')" class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-400 transition-all text-center">
+                                    Increases (Goes up)
+                                </button>
+                                <button id="btn-ph-dec" onclick="setPrediction('ph', 'decreases')" class="p-2.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-400 transition-all text-center">
+                                    Decreases (Goes down)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800">
+                        <button id="btn-verify-stage3" onclick="verifyStage3()" class="w-full bg-pink-600 hover:bg-pink-500 text-white font-bold py-2.5 px-4 rounded-xl border border-pink-500/30 transition-all duration-300">
+                            Submit Hypotheses
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stage 3 Explanation Dialog / Reveal -->
+            <div id="stage3-feedback" class="hidden p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-sm space-y-2">
+                <!-- Filled dynamically with teaching insights -->
+            </div>
+        </div>
+
+        <!-- COMPLETION / LESSON WRAP-UP SCREEN -->
+        <div id="screen-end" class="hidden space-y-8 animate-fadeIn">
+            <div class="text-center max-w-2xl mx-auto space-y-4">
+                <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-gradient-to-tr from-emerald-500 to-indigo-500 text-white text-4xl shadow-xl animate-bounce">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h2 class="text-4xl font-extrabold text-slate-100">Lab Revision Complete!</h2>
+                <p class="text-slate-300">
+                    Fantastic job, Chemist! You have proven you understand strong versus weak acids, how $H^+$ ion concentration matches the pH scale, and predicted how dilution changes pH!
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+                <!-- Summary Card -->
+                <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 space-y-4 flex flex-col justify-between">
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-100 mb-2"><i class="fa-solid fa-graduation-cap text-indigo-400 mr-2"></i>Core Takeaways:</h4>
+                        <ul class="space-y-3 text-sm text-slate-300">
+                            <li class="flex gap-2">
+                                <span class="text-emerald-400">✔</span>
+                                <span><strong>Strong Acids</strong> (e.g. $HCl$) ionize fully. <strong>Weak Acids</strong> (e.g. $CH_3COOH$) only ionize partially.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-emerald-400">✔</span>
+                                <span><strong>pH</strong> represents the concentration of $H^+$: lower pH means higher $H^+$ concentration.</span>
+                            </li>
+                            <li class="flex gap-2">
+                                <span class="text-emerald-400">✔</span>
+                                <span><strong>Dilution</strong> increases the volume, spacing the ions out, which <strong>decreases concentration</strong> and <strong>increases pH toward 7</strong>.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-800 text-xs text-slate-400">
+                        <strong>Teacher's Hint for next lesson:</strong> When we dilute a strong acid infinitely, its pH will approach but never cross 7.0 at $25^\circ\text{C}$! We'll calculate why next time!
+                    </div>
+                </div>
+
+                <!-- Teacher Feedback & Stats Card -->
+                <div class="bg-slate-900/60 p-6 rounded-2xl border border-slate-800 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <h4 class="text-lg font-bold text-slate-100"><i class="fa-solid fa-circle-info text-pink-400 mr-2"></i>Your Lab Performance:</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-850 text-center">
+                                <span class="block text-xs text-slate-400 uppercase">Final Mscore</span>
+                                <span class="text-2xl font-black text-indigo-400 fira-font" id="end-score">0</span>
+                            </div>
+                            <div class="bg-slate-950/60 p-3 rounded-xl border border-slate-850 text-center">
+                                <span class="block text-xs text-slate-400 uppercase">Status</span>
+                                <span class="text-sm font-bold text-emerald-400 uppercase tracking-widest mt-1 block">Prepared</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 leading-relaxed">
+                            Bring your predictions and findings to our practical lab session. Excellent preparation, class dismissed!
+                        </p>
+                    </div>
+
+                    <button onclick="resetGame()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-3 px-4 rounded-xl border border-indigo-500/30 transition-all text-center">
+                        <i class="fa-solid fa-redo mr-2"></i>Restart Virtual Lab Revision
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Floating Dialog/Message Box instead of standard browsers alerts -->
+    <div id="custom-dialog" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-md w-full shadow-2xl space-y-4">
+            <div class="flex items-center gap-3 text-amber-400" id="dialog-header-area">
+                <i class="fa-solid fa-circle-exclamation text-2xl"></i>
+                <h4 class="text-lg font-bold text-slate-100" id="dialog-title">Notice</h4>
+            </div>
+            <p class="text-sm text-slate-300" id="dialog-body">Message text goes here.</p>
+            <div class="flex justify-end pt-2">
+                <button onclick="closeDialog()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-semibold px-5 py-2 rounded-xl transition-all">
+                    Got it
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-850 bg-slate-950 py-4 px-4 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-2">
+            <p>© 2026 Virtual Chemistry Laboratory. Made for Form 4 students.</p>
+            <p>Ready to observe, calculate, and discover.</p>
+        </div>
+    </footer>
+
+    <!-- Core Game Logic JavaScript -->
+    <script>
+        // State variables
+        let score = 0;
+        let currentStage = 0; // 0: Welcome, 1: Stage 1, 2: Stage 2, 3: Stage 3, 4: End Screen
+        let selectedAcid = "HCl"; // HCl or CH3COOH
+        let currentVolume = 10; // mL
+        let currentHConc = 0.10; // M
+        let currentPH = 1.0;
+        let predictions = {
+            conc: null,
+            ph: null
+        };
+
+        // Static Chemistry Dataset
+        const acidicFormulas = [
+            { id: "hcl", name: "HCl", category: "strong", fullName: "Hydrochloric Acid" },
+            { id: "hno3", name: "HNO_3", category: "strong", fullName: "Nitric Acid" },
+            { id: "h2so4", name: "H_2SO_4", category: "strong", fullName: "Sulfuric Acid" },
+            { id: "ch3cooh", name: "CH_3COOH", category: "weak", fullName: "Ethanoic (Acetic) Acid" },
+            { id: "hf", name: "HF", category: "weak", fullName: "Hydrofluoric Acid" },
+            { id: "h2co3", name: "H_2CO_3", category: "weak", fullName: "Carbonic Acid" }
+        ];
+
+        // Track user drops in Stage 1
+        let sortedFormulas = {
+            strong: [],
+            weak: []
+        };
+
+        // Show/Hide custom dialog helper
+        function showDialog(title, message, iconClass = "fa-circle-exclamation text-amber-400") {
+            const headerArea = document.getElementById('dialog-header-area');
+            headerArea.innerHTML = `<i class="fa-solid ${iconClass} text-2xl"></i><h4 class="text-lg font-bold text-slate-100">${title}</h4>`;
+            document.getElementById('dialog-body').textContent = message;
+            document.getElementById('custom-dialog').classList.remove('hidden');
+        }
+
+        function closeDialog() {
+            document.getElementById('custom-dialog').classList.add('hidden');
+        }
+
+        // Initialize and trigger UI
+        function startGame() {
+            currentStage = 1;
+            score = 0;
+            updateHUD();
+            document.getElementById('screen-welcome').classList.add('hidden');
+            document.getElementById('screen-stage1').classList.remove('hidden');
+            document.getElementById('game-hud').classList.remove('hidden');
+            setupStage1();
+        }
+
+        function updateHUD() {
+            document.getElementById('hud-score').textContent = score;
+            const progress = (currentStage - 1) * 33.3;
+            document.getElementById('hud-progress-bar').style.width = `${progress}%`;
+        }
+
+        /* * STAGE 1 LOGIC & UI BUILDER 
+         */
+        function setupStage1() {
+            const container = document.getElementById('formulas-container');
+            container.innerHTML = "";
+            sortedFormulas = { strong: [], weak: [] };
+            document.getElementById('strong-slots').innerHTML = "";
+            document.getElementById('weak-slots').innerHTML = "";
+
+            // Shuffle cards
+            const shuffled = [...acidicFormulas].sort(() => Math.random() - 0.5);
+            shuffled.forEach(item => {
+                const card = document.createElement('div');
+                card.id = `draggable-${item.id}`;
+                card.draggable = true;
+                card.className = "bg-slate-800 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 shadow-md cursor-grab active:cursor-grabbing text-center font-bold text-sm select-none transition-colors duration-150 py-4";
+                card.innerHTML = `<span class="fira-font text-indigo-300 font-extrabold">$${item.name}$</span> <p class="text-[10px] text-slate-400 font-normal mt-1">${item.fullName}</p>`;
+                
+                // Add Drag Events for desktop
+                card.ondragstart = (e) => {
+                    e.dataTransfer.setData("text/plain", item.id);
+                };
+
+                // Click-to-sort for touch accessibility / ease of use
+                card.onclick = () => {
+                    showQuickSortModal(item);
+                };
+
+                container.appendChild(card);
+            });
+
+            // Re-render MathJax beautifully
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Support touch & quick-click sorting
+        function showQuickSortModal(item) {
+            // Remove from original lists if already sorted
+            removeFormulaFromState(item.id);
+            
+            // Re-assign to a quick choice
+            const selection = confirm(`Sort ${item.name} as strong or weak? \n[OK] for Strong Acid \n[Cancel] for Weak Acid`);
+            if (selection) {
+                moveFormulaTo('strong', item.id);
+            } else {
+                moveFormulaTo('weak', item.id);
+            }
+        }
+
+        function removeFormulaFromState(id) {
+            sortedFormulas.strong = sortedFormulas.strong.filter(fId => fId !== id);
+            sortedFormulas.weak = sortedFormulas.weak.filter(fId => fId !== id);
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+
+        function handleDrop(ev, category) {
+            ev.preventDefault();
+            const id = ev.dataTransfer.getData("text/plain");
+            moveFormulaTo(category, id);
+        }
+
+        function moveFormulaTo(category, id) {
+            if (!id) return;
+            removeFormulaFromState(id);
+            sortedFormulas[category].push(id);
+            renderSortedElements();
+        }
+
+        function renderSortedElements() {
+            // Render inside categories
+            ['strong', 'weak'].forEach(category => {
+                const parentSlot = document.getElementById(`${category}-slots`);
+                parentSlot.innerHTML = "";
+                sortedFormulas[category].forEach(id => {
+                    const data = acidicFormulas.find(f => f.id === id);
+                    if (data) {
+                        const miniCard = document.createElement('div');
+                        miniCard.className = "bg-slate-900 border border-slate-750 px-3 py-1.5 rounded-lg text-xs font-bold fira-font flex items-center gap-2 cursor-pointer";
+                        miniCard.innerHTML = `<span class="text-indigo-300">$${data.name}$</span> <i class="fa-solid fa-circle-xmark text-slate-500 hover:text-red-400 text-sm"></i>`;
+                        
+                        miniCard.onclick = () => {
+                            removeFormulaFromState(id);
+                            renderSortedElements();
+                            // Put back in un-sorted selection
+                            setupStage1RebuildUnsorted();
+                        };
+                        parentSlot.appendChild(miniCard);
+                    }
+                });
+            });
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function setupStage1RebuildUnsorted() {
+            const container = document.getElementById('formulas-container');
+            container.innerHTML = "";
+            acidicFormulas.forEach(item => {
+                const isSorted = sortedFormulas.strong.includes(item.id) || sortedFormulas.weak.includes(item.id);
+                if (!isSorted) {
+                    const card = document.createElement('div');
+                    card.id = `draggable-${item.id}`;
+                    card.draggable = true;
+                    card.className = "bg-slate-800 hover:bg-slate-700/80 p-3 rounded-xl border border-slate-700 shadow-md cursor-grab active:cursor-grabbing text-center font-bold text-sm select-none transition-colors duration-150 py-4";
+                    card.innerHTML = `<span class="fira-font text-indigo-300 font-extrabold">$${item.name}$</span> <p class="text-[10px] text-slate-400 font-normal mt-1">${item.fullName}</p>`;
+                    
+                    card.ondragstart = (e) => {
+                        e.dataTransfer.setData("text/plain", item.id);
+                    };
+                    card.onclick = () => {
+                        showQuickSortModal(item);
+                    };
+                    container.appendChild(card);
+                }
+            });
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function verifyStage1() {
+            // Count total sorted formulas
+            const totalSorted = sortedFormulas.strong.length + sortedFormulas.weak.length;
+            if (totalSorted < acidicFormulas.length) {
+                showDialog("Incomplete Task", "Please sort all 6 acidic formulas before running verification!", "fa-circle-exclamation text-yellow-400");
+                return;
+            }
+
+            let correctCount = 0;
+            // Validate strong
+            sortedFormulas.strong.forEach(id => {
+                const item = acidicFormulas.find(f => f.id === id);
+                if (item && item.category === 'strong') correctCount++;
+            });
+            // Validate weak
+            sortedFormulas.weak.forEach(id => {
+                const item = acidicFormulas.find(f => f.id === id);
+                if (item && item.category === 'weak') correctCount++;
+            });
+
+            if (correctCount === acidicFormulas.length) {
+                score += 30;
+                updateHUD();
+                showDialog("Superb Chemistry!", "Correct! HCl, HNO3, and H2SO4 are strong mineral acids that ionize completely. CH3COOH, HF, and H2CO3 only ionize partially. Proceed to Stage 2!", "fa-circle-check text-emerald-400");
+                
+                // Advance to Stage 2
+                currentStage = 2;
+                updateHUD();
+                document.getElementById('screen-stage1').classList.add('hidden');
+                document.getElementById('screen-stage2').classList.remove('hidden');
+                setupStage2();
+            } else {
+                showDialog("Lab Recalibration Required", "Some acids are misclassified. Check your formula assignments and try again! Hint: Mineral acids like sulfuric acid ($H_2SO_4$) are very strong!", "fa-triangle-exclamation text-red-400");
+            }
+        }
+
+
+        /* * STAGE 2 LOGIC & UI BUILDER 
+         */
+        const beakerData = [
+            { id: "a", name: "A", title: "Beaker A", label: "$0.1\\text{ M } HCl$", desc: "A typical concentration of Hydrochloric Acid", ph: "1", type: "strong", count: 18 },
+            { id: "b", name: "B", title: "Beaker B", label: "$0.1\\text{ M } CH_3COOH$", desc: "A typical concentration of Ethanoic Acid", ph: "3", type: "weak", count: 4 },
+            { id: "c", name: "C", title: "Beaker C", label: "$10^{-7}\\text{ M } H^+$", desc: "Pure Distilled Water at room temp", ph: "7", type: "neutral", count: 1 }
+        ];
+
+        function setupStage2() {
+            const container = document.getElementById('molarity-cards-container');
+            container.innerHTML = "";
+
+            // Display options shuffled
+            const shuffledBeakers = [...beakerData].sort(() => Math.random() - 0.5);
+
+            shuffledBeakers.forEach(bk => {
+                const card = document.createElement('div');
+                card.className = "bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex flex-col items-center justify-between text-center space-y-3";
+                
+                // SVG representation of dynamic particle views
+                let particlesMarkup = "";
+                for (let i = 0; i < bk.count; i++) {
+                    const cx = 50 + Math.random() * 60;
+                    const cy = 115 + Math.random() * 45;
+                    particlesMarkup += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#f43f5e" class="animate-pulse" style="animation-duration: ${1 + Math.random() * 2}s"></circle>`;
+                    // Label H+ on some particles
+                    if (i % 4 === 0) {
+                        particlesMarkup += `<text x="${cx + 4}" y="${cy + 3}" fill="#fda4af" font-size="5" font-family="sans-serif" font-weight="bold">H⁺</text>`;
+                    }
+                }
+
+                card.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="bg-indigo-500/10 text-indigo-300 w-7 h-7 rounded-full flex items-center justify-center font-extrabold text-sm border border-indigo-500/30">${bk.name}</span>
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Microscopic View</span>
+                    </div>
+                    
+                    <!-- SVG Interactive Beaker -->
+                    <div class="w-32 h-40">
+                        <svg viewBox="0 0 160 200" class="w-full h-full">
+                            <path d="M40 20 L40 30 Q40 35 38 38 L38 170 Q38 185 60 185 L100 185 Q122 185 122 170 L122 38 Q120 35 120 30 L120 20 Z" fill="none" stroke="#64748b" stroke-width="3"/>
+                            <!-- Liquid -->
+                            <path d="M38.5 110 L121.5 110 L121.5 170 Q121.5 183 100 183 L60 183 Q38.5 183 38.5 170 Z" fill="rgba(99,102,241,0.2)"/>
+                            <!-- Active Ions -->
+                            <g>${particlesMarkup}</g>
+                        </svg>
+                    </div>
+
+                    <div class="space-y-1">
+                        <h5 class="text-sm font-bold text-indigo-300 fira-font">${bk.label}</h5>
+                        <p class="text-[11px] text-slate-400 px-2 leading-tight">${bk.desc}</p>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function verifyStage2() {
+            const ansA = document.getElementById('match-a').value;
+            const ansB = document.getElementById('match-b').value;
+            const ansC = document.getElementById('match-c').value;
+
+            if (!ansA || !ansB || !ansC) {
+                showDialog("Missing Probe Data", "Please select a pH value for all three microscopic views (A, B, C) before verifying!", "fa-magnifying-glass-chart text-purple-400");
+                return;
+            }
+
+            // A: Strong acid (pH 1.0)
+            // B: Weak acid (pH 3.0)
+            // C: Neutral water (pH 7.0)
+            if (ansA === "1" && ansB === "3" && ansC === "7") {
+                score += 30;
+                updateHUD();
+                
+                const feedbackPanel = document.getElementById('stage2-feedback');
+                feedbackPanel.classList.remove('hidden');
+                feedbackPanel.innerHTML = `
+                    <div class="space-y-2 border-l-4 border-purple-500 pl-3">
+                        <h4 class="text-emerald-400 font-bold"><i class="fa-solid fa-award"></i> Precise pH Match! Here is why:</h4>
+                        <p class="text-slate-300 text-xs leading-relaxed">
+                            <strong>Beaker A:</strong> $0.1\text{ M } HCl$ dissociates completely. $[H^+] = 0.1\text{ M} = 10^{-1}\text{ M}$, yielding a **pH of 1.0** (extremely high concentration). <br>
+                            <strong>Beaker B:</strong> $0.1\text{ M } CH_3COOH$ only partially ionizes ($<1\%$). Consequently, $[H^+] \approx 0.001\text{ M} = 10^{-3}\text{ M}$, yielding a **pH of 3.0**. <br>
+                            <strong>Beaker C:</strong> Pure distilled water has negligible ions ($10^{-7}\text{ M}$), yielding a **neutral pH of 7.0**.
+                        </p>
+                        <button onclick="advanceToStage3()" class="mt-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition-all">
+                            Proceed to Stage 3: Dilution Engine <i class="fa-solid fa-circle-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                `;
+
+                if (window.MathJax) {
+                    MathJax.typesetPromise();
+                }
+
+                showDialog("Calibration Complete!", "Excellent analysis! You clearly see that strong acids produce far more $H^+$ ions than weak acids at the exact same concentration, directly yielding a lower pH.", "fa-circle-check text-emerald-400");
+            } else {
+                showDialog("pH Discrepancy Found", "The pH match is incorrect. Look closely at the abundance of red $H^+$ ions in the beakers! More ions = lower pH value!", "fa-triangle-exclamation text-rose-400");
+            }
+        }
+
+        function advanceToStage3() {
+            currentStage = 3;
+            updateHUD();
+            document.getElementById('screen-stage2').classList.add('hidden');
+            document.getElementById('screen-stage3').classList.remove('hidden');
+            resetDilution();
+        }
+
+
+        /* * STAGE 3 LOGIC (DILUTION LAB ENGINE) 
+         */
+        function selectDilutionAcid(acid) {
+            selectedAcid = acid;
+            
+            // Adjust buttons active styling
+            const btnHCl = document.getElementById('btn-select-hcl');
+            const btnCH3 = document.getElementById('btn-select-ch3cooh');
+            
+            if (acid === 'HCl') {
+                btnHCl.className = "bg-indigo-600 border border-indigo-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-all";
+                btnCH3.className = "bg-slate-800 border border-slate-700 text-slate-400 text-xs font-bold px-3 py-1.5 rounded-lg transition-all";
+                document.getElementById('current-acid-display').innerHTML = "$0.1\\text{ M } HCl$ (Strong Acid)";
+            } else {
+                btnCH3.className = "bg-cyan-600 border border-cyan-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition-all";
+                btnHCl.className = "bg-slate-800 border border-slate-700 text-slate-400 text-xs font-bold px-3 py-1.5 rounded-lg transition-all";
+                document.getElementById('current-acid-display').innerHTML = "$0.1\\text{ M } CH_3COOH$ (Weak Acid)";
+            }
+            
+            resetDilution();
+        }
+
+        function resetDilution() {
+            currentVolume = 10;
+            predictions = { conc: null, ph: null };
+            
+            // Set concentration values depending on acid
+            if (selectedAcid === "HCl") {
+                currentHConc = 0.1000;
+                currentPH = 1.0;
+            } else {
+                // Weak Acid (0.1M has about 1.3% ionization)
+                currentHConc = 0.0013; 
+                currentPH = 2.9;
+            }
+            
+            updateDilutionDisplay();
+            resetHypothesisButtons();
+        }
+
+        function resetHypothesisButtons() {
+            const btns = ["btn-conc-dec", "btn-conc-inc", "btn-ph-inc", "btn-ph-dec"];
+            btns.forEach(id => {
+                document.getElementById(id).className = "p-2.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-700 text-xs font-semibold text-slate-400 transition-all text-center";
+            });
+        }
+
+        function setPrediction(type, value) {
+            predictions[type] = value;
+            
+            if (type === 'conc') {
+                const decBtn = document.getElementById('btn-conc-dec');
+                const incBtn = document.getElementById('btn-conc-inc');
+                if (value === 'decreases') {
+                    decBtn.className = "p-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500 text-emerald-300 text-xs font-bold text-center transition-all";
+                    incBtn.className = "p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-500 text-center transition-all";
+                } else {
+                    incBtn.className = "p-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500 text-emerald-300 text-xs font-bold text-center transition-all";
+                    decBtn.className = "p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-500 text-center transition-all";
+                }
+            } else {
+                const incBtn = document.getElementById('btn-ph-inc');
+                const decBtn = document.getElementById('btn-ph-dec');
+                if (value === 'increases') {
+                    incBtn.className = "p-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500 text-emerald-300 text-xs font-bold text-center transition-all";
+                    decBtn.className = "p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-500 text-center transition-all";
+                } else {
+                    decBtn.className = "p-2.5 rounded-lg bg-emerald-500/20 border border-emerald-500 text-emerald-300 text-xs font-bold text-center transition-all";
+                    incBtn.className = "p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-500 text-center transition-all";
+                }
+            }
+        }
+
+        function addWater() {
+            if (currentVolume >= 100) {
+                showDialog("Limit Reached", "The beaker is at maximum capacity (100 mL) for this revision challenge!", "fa-circle-exclamation text-indigo-400");
+                return;
+            }
+
+            // Dilution updates
+            const factor = currentVolume / (currentVolume + 10);
+            currentVolume += 10;
+            currentHConc = currentHConc * factor;
+
+            // Compute precise pH shift based on chemical properties
+            if (selectedAcid === "HCl") {
+                // pH = -log10[H+]
+                currentPH = -Math.log10(currentHConc);
+            } else {
+                // Weak acid ionization shifts slightly during dilution (Le Chatelier's Principle!)
+                // [H+] = sqrt(Ka * C). If diluted, ionization percentage actually increases slightly,
+                // but absolute [H+] still goes down.
+                const roughKa = 1.8e-5;
+                const weakMolarity = 0.1 * (10 / currentVolume);
+                const weakH = Math.sqrt(roughKa * weakMolarity);
+                currentPH = -Math.log10(weakH);
+            }
+
+            updateDilutionDisplay();
+        }
+
+        function updateDilutionDisplay() {
+            // Volume
+            document.getElementById('label-volume').textContent = `${currentVolume} mL`;
+            
+            // Molarity formatting
+            document.getElementById('label-h-conc').textContent = `${currentHConc.toFixed(5)} M`;
+            
+            // pH formatting
+            document.getElementById('label-ph').textContent = currentPH.toFixed(2);
+            
+            // Change beaker fluid fill levels and color dilution
+            const fluid = document.getElementById('dilution-fluid');
+            const heightMultiplier = 130 - ((currentVolume - 10) * 0.9);
+            fluid.setAttribute('d', `M38.5 ${heightMultiplier} L121.5 ${heightMultiplier} L121.5 170 Q121.5 183 100 183 L60 183 Q38.5 183 38.5 170 Z`);
+            
+            // Lighten/dilute the pink acid color as water increases
+            const opac = Math.max(0.1, 0.35 - ((currentVolume - 10) * 0.003));
+            fluid.setAttribute('fill', `rgba(244,63,94,${opac})`);
+
+            // Particles dispersion mapping inside current liquid height
+            const particlesG = document.getElementById('dilution-particles');
+            particlesG.innerHTML = "";
+            
+            // Total visual particles to draw
+            let dotCount = selectedAcid === "HCl" ? 24 : 6;
+            // Particles slowly disperse and visually decrease slightly to represent local concentration dropping
+            const visualDispersionCount = Math.max(3, Math.round(dotCount * (15 / currentVolume)));
+
+            for (let i = 0; i < visualDispersionCount; i++) {
+                const cx = 45 + Math.random() * 70;
+                const cy = (heightMultiplier + 8) + Math.random() * (175 - heightMultiplier - 15);
+                particlesG.innerHTML += `<circle cx="${cx}" cy="${cy}" r="3" fill="#ec4899" opacity="0.8" class="transition-all duration-500"></circle>`;
+            }
+
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+        function verifyStage3() {
+            if (!predictions.conc || !predictions.ph) {
+                showDialog("Incomplete Hypotheses", "Please submit predictions for both the H+ concentration and the pH value first!", "fa-droplet text-pink-400");
+                return;
+            }
+
+            const isConcCorrect = (predictions.conc === "decreases");
+            const isPhCorrect = (predictions.ph === "increases");
+
+            if (isConcCorrect && isPhCorrect) {
+                score += 40;
+                updateHUD();
+                
+                const feedbackDiv = document.getElementById('stage3-feedback');
+                feedbackDiv.classList.remove('hidden');
+                feedbackDiv.innerHTML = `
+                    <div class="space-y-2 border-l-4 border-pink-500 pl-3">
+                        <h4 class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check"></i> Exceptional Insight! Hypotheses Proven!</h4>
+                        <p class="text-slate-300 text-xs leading-relaxed">
+                            <strong>1. Concentration:</strong> Correctly predicted. When we dilute the acid by adding water, the volume increases while the number of moles of $H^+$ ions remains constant (for strong acids). Thus, the concentration $[H^+]$ <strong>decreases</strong>. <br>
+                            <strong>2. pH Shift:</strong> Since $pH = -\log[H^+]$, a decrease in hydrogen ion concentration mathematically results in an <strong>increase in pH value</strong>. The solution becomes less acidic, moving closer to the neutral point of 7!
+                        </p>
+                        <button onclick="finishGame()" class="mt-3 bg-pink-600 hover:bg-pink-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl border border-pink-500/30 transition-all">
+                            Complete Lab Challenge & Get Certified <i class="fa-solid fa-graduation-cap ml-1"></i>
+                        </button>
+                    </div>
+                `;
+
+                if (window.MathJax) {
+                    MathJax.typesetPromise();
+                }
+
+                showDialog("Hypotheses Confirmed!", "You nailed it! Adding water decreases the H+ ion density, making the acid less concentrated, which naturally increases the pH towards 7.0.", "fa-circle-check text-emerald-400");
+            } else {
+                showDialog("Hypothesis Recalibration", "Remember the chemistry: Adding water spreads the ions farther apart (concentration decreases). Since pH is a negative logarithm, as concentration drops, the pH value actually goes UP!", "fa-triangle-exclamation text-rose-400");
+            }
+        }
+
+        function finishGame() {
+            currentStage = 4;
+            updateHUD();
+            document.getElementById('screen-stage3').classList.add('hidden');
+            document.getElementById('screen-end').classList.remove('hidden');
+            document.getElementById('end-score').textContent = score;
+        }
+
+        function resetGame() {
+            currentStage = 0;
+            score = 0;
+            updateHUD();
+            document.getElementById('screen-end').classList.add('hidden');
+            document.getElementById('game-hud').classList.add('hidden');
+            document.getElementById('screen-welcome').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
